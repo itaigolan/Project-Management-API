@@ -3,10 +3,20 @@ const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
+const mongoose = require('mongoose');
 
 const boardRouter = require('./routes/board');
 
 const app = express();
+
+// Connect to db
+const dbUrl = 'mongodb+srv://pmtadmin:***********@projmanageapp.h2yhz.mongodb.net/projectmanagementtool?retryWrites=true&w=majority'
+mongoose.connect(dbUrl, { useNewUrlParser: true, useUnifiedTopology: true });
+const db = mongoose.connection;
+db.on('error', console.error.bind(console, 'connection error:'));
+db.once('open', () => {
+	console.log('connected');
+});
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
