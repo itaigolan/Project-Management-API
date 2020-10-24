@@ -5,10 +5,17 @@ const r200 = (res, data) => {
 	});
 };
 
-const r204 = (res, name) => {
+const r204 = res => {
 	res.json({
-		message: `${name} created`,
+		message: `call succeeded`,
 		status: 204
+	});
+};
+
+const r404 = res => {
+	res.json({
+		message: 'resource not found',
+		status: 404
 	});
 };
 
@@ -29,6 +36,7 @@ const rGenericError = (res, err) => {
 module.exports = {
 	r200,
 	r204,
+	r404,
 	r422,
 	rGenericError
 };

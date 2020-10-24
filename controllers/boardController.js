@@ -7,8 +7,20 @@ module.exports = {
 			.catch(err => rj(err));
 	}),
 
+	getById: id => new Promise((rs, rj) => {
+		Board.findById(id)
+			.then(data => rs(data))
+			.catch(err => rj(err));
+	}),
+
 	post: params => new Promise((rs, rj) => {
 		Board.create(params)
+			.then(() => rs())
+			.catch(err => rj(err));
+	}),
+
+	delete: id => new Promise((rs, rj) => {
+		Board.findByIdAndRemove(id)
 			.then(() => rs())
 			.catch(err => rj(err));
 	}),
