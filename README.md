@@ -1,6 +1,16 @@
 # Project Management API
 
-A REST API built with Node.js and Express for managing project management application data.
+A REST API built with Node.js and Express for managing data used by a project management application.
+
+The API uses MongoDB for data storage and Mongoose for object modeling.
+
+## Features
+
+- Resource-based API routing.
+- Retrieve collections of resources.
+- Retrieve individual resources by ID.
+- Create and delete resources.
+- MongoDB integration using Mongoose.
 
 ## Technologies
 
@@ -15,13 +25,7 @@ A REST API built with Node.js and Express for managing project management applic
 
 - Node.js
 - npm
-- MongoDB
-
-### Configuration
-
-Configure the MongoDB connection using the environment variables expected by the application.
-
-Create a `.env` file in the project root and provide the required configuration.
+- A MongoDB database
 
 ### Installation
 
@@ -32,12 +36,23 @@ Create a `.env` file in the project root and provide the required configuration.
    npm install
    ```
 
-3. Start the application:
+3. Configure the MongoDB connection string in `app.js` to point to your database. Do not commit database credentials to the repository.
+
+4. Start the application:
 
    ```bash
    npm start
    ```
 
+The API is mounted under `/api`.
+
 ## API
 
-The API provides endpoints for the application's project management data. Refer to the route definitions in the source code for the available resources and operations.
+The API uses resource-based routes:
+
+- `GET /api/:resource` – Retrieve a collection.
+- `GET /api/:resource/:id` – Retrieve a resource by ID.
+- `POST /api/:resource` – Create a resource.
+- `DELETE /api/:resource/:id` – Delete a resource.
+
+Available resources depend on the controllers registered in the application.
